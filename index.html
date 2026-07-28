@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mora — Your Pocket Hedge-Fund Analyst, 24/7</title>
+<meta name="description" content="Mora reads the global markets and tells you what they mean for the portfolio you actually hold. AI portfolio intelligence for iOS.">
+<meta property="og:title" content="Mora — Your Pocket Hedge-Fund Analyst, 24/7">
+<meta property="og:description" content="AI portfolio intelligence for iOS. Markets, read for your vault.">
+<meta property="og:image" content="screenshots/vault.png">
+<style>
+  :root {
+    --canvas: #0a0a0a;
+    --accent: #8b5cf6;
+    --accent-soft: #b7a4f7;
+    --teal: #14b8a6;
+    --text: #f4f4f5;
+    --text-2: #a1a1aa;
+    --text-3: #71717a;
+    --stroke: rgba(255,255,255,.10);
+    --card: rgba(255,255,255,.03);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: radial-gradient(100% 60% at 50% 0%, #1a1a1a 0%, #0a0a0a 50%, #000 100%) fixed var(--canvas);
+    color: var(--text);
+    font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .mono { font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, monospace; }
+  .wrap { max-width: 1060px; margin: 0 auto; padding: 0 24px; }
+
+  header { padding: 28px 0; }
+  header .wrap { display: flex; align-items: center; justify-content: space-between; }
+  .brand { font-weight: 700; letter-spacing: .35em; font-size: 15px; }
+  .brand span { color: var(--accent-soft); margin-right: .5em; }
+  .status { font-size: 11px; letter-spacing: .2em; color: var(--teal); }
+  .status::before { content: "●"; margin-right: 8px; font-size: 8px; vertical-align: 2px; }
+
+  .hero { text-align: center; padding: 64px 0 24px; }
+  .hero h1 {
+    font-size: clamp(38px, 6vw, 64px);
+    line-height: 1.06; letter-spacing: -.02em; font-weight: 800;
+    background: linear-gradient(180deg, #fff 30%, #b7a4f7 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    max-width: 800px; margin: 0 auto;
+  }
+  .hero p.sub { color: var(--text-2); font-size: 19px; max-width: 560px; margin: 22px auto 0; }
+  .cta { display: inline-block; margin-top: 34px; padding: 14px 30px; border-radius: 999px;
+    border: 1px solid rgba(255,255,255,.55); color: var(--text); text-decoration: none;
+    font-size: 14px; font-weight: 600; letter-spacing: .08em;
+    background: rgba(0,0,0,.35); transition: all .2s ease; }
+  .cta:hover { background: var(--accent); border-color: var(--accent); }
+  .cta small { display: block; font-weight: 400; color: var(--text-3); letter-spacing: .02em; margin-top: 2px; }
+  .cta:hover small { color: rgba(255,255,255,.75); }
+
+  .phones { display: flex; justify-content: center; gap: 28px; padding: 56px 0 30px; }
+  .phones img {
+    width: 250px; max-width: 27vw; border-radius: 28px;
+    border: 1px solid var(--stroke);
+    box-shadow: 0 30px 80px rgba(139,92,246,.18), 0 10px 30px rgba(0,0,0,.6);
+  }
+  .phones img:nth-child(2) { transform: translateY(-18px); }
+
+  .tagline { text-align: center; color: var(--text-3); font-size: 12px; letter-spacing: .25em; padding: 28px 0 8px; }
+
+  section.feature { display: flex; align-items: center; gap: 56px; padding: 72px 0; }
+  section.feature:nth-of-type(even) { flex-direction: row-reverse; }
+  .feature .copy { flex: 1.2; }
+  .feature .shot { flex: 1; text-align: center; }
+  .feature .shot img {
+    width: 250px; max-width: 68vw; border-radius: 28px;
+    border: 1px solid var(--stroke); box-shadow: 0 20px 60px rgba(0,0,0,.55);
+  }
+  .eyebrow { font-size: 11px; letter-spacing: .28em; color: var(--accent-soft); margin-bottom: 14px; }
+  .feature h2 { font-size: 30px; letter-spacing: -.01em; line-height: 1.15; margin-bottom: 14px; }
+  .feature p { color: var(--text-2); max-width: 480px; }
+  .feature p + p { margin-top: 12px; }
+
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; padding: 24px 0 72px; }
+  .grid .cell { background: var(--card); border: 1px solid var(--stroke); border-radius: 18px; padding: 22px; }
+  .grid .cell b { display: block; font-size: 15px; margin-bottom: 6px; }
+  .grid .cell span { color: var(--text-3); font-size: 13.5px; line-height: 1.5; }
+
+  footer { border-top: 1px solid var(--stroke); padding: 44px 0 60px; text-align: center; }
+  footer .sys { color: var(--accent-soft); font-size: 12px; letter-spacing: .3em; }
+  footer p { color: var(--text-3); font-size: 12.5px; margin-top: 14px; }
+  footer a { color: var(--text-2); text-decoration: none; border-bottom: 1px solid var(--stroke); }
+  footer a:hover { color: var(--text); }
+
+  @media (max-width: 760px) {
+    .phones { gap: 12px; }
+    .phones img:nth-child(3) { display: none; }
+    section.feature, section.feature:nth-of-type(even) { flex-direction: column; gap: 30px; padding: 48px 0; text-align: center; }
+    .feature p { margin: 0 auto; }
+    .grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="brand mono"><span>✦</span>MORA</div>
+    <div class="status mono">SYSTEM: ACTIVE</div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="hero">
+    <h1>Your pocket hedge-fund analyst, 24/7.</h1>
+    <p class="sub">Mora reads the global markets and tells you the one thing most finance apps don't — what it means for the portfolio you actually hold.</p>
+    <a class="cta mono" href="#vault">COMING SOON TO THE APP STORE<small>iOS 26 · built for iPhone</small></a>
+  </div>
+
+  <div class="phones">
+    <img src="screenshots/radar.png" alt="Radar tab — macro developments and upcoming catalysts, filtered by your sectors">
+    <img src="screenshots/vault.png" alt="The Vault — your live portfolio value with per-position exposure diagnostics">
+    <img src="screenshots/ai-chat.png" alt="Ask Mora — an AI analyst chat grounded in your actual holdings">
+  </div>
+
+  <p class="tagline mono">TIER-1 INTELLIGENCE · CONTINUOUS ALGORITHMIC SURVEILLANCE · YOUR VAULT</p>
+
+  <section class="feature" id="vault">
+    <div class="copy">
+      <div class="eyebrow mono">THE VAULT</div>
+      <h2>Your portfolio, under surveillance.</h2>
+      <p>Live value, intraday charts, and an exposure diagnosis for every position — what each asset is exposed to right now, not just what it's worth. Lock the whole thing behind Face ID.</p>
+      <p>Add anything in two taps: search stocks, crypto and commodities, then set your real quantity and cost basis so the P&amp;L is genuinely yours.</p>
+    </div>
+    <div class="shot"><img src="screenshots/vault.png" alt="Vault screen with total portfolio value, chart and exposure cards" loading="lazy"></div>
+  </section>
+
+  <section class="feature">
+    <div class="copy">
+      <div class="eyebrow mono">RADAR</div>
+      <h2>Macro intelligence, filtered for you.</h2>
+      <p>Sector developments and upcoming catalysts — earnings calls, central-bank decisions, supply shocks — each one a tap from a full AI outlook on your vault's exposure to the event.</p>
+      <p>With live data connected, real headlines stream in and refresh every few minutes.</p>
+    </div>
+    <div class="shot"><img src="screenshots/radar.png" alt="Radar screen with sector filters and upcoming catalysts" loading="lazy"></div>
+  </section>
+
+  <section class="feature">
+    <div class="copy">
+      <div class="eyebrow mono">ASK MORA</div>
+      <h2>An analyst in your pocket.</h2>
+      <p>A chat in the shape you already know — except every answer is grounded in your actual holdings and streams in as it's written. Why is your biggest position moving? Are you overexposed to one sector? What should you watch this week?</p>
+      <p>Your conversations persist; your questions stay yours.</p>
+    </div>
+    <div class="shot"><img src="screenshots/ai-chat.png" alt="Ask Mora chat screen" loading="lazy"></div>
+  </section>
+
+  <section class="feature">
+    <div class="copy">
+      <div class="eyebrow mono">EVERY POSITION, CLOSE UP</div>
+      <h2>Scrub the chart. Read the story.</h2>
+      <p>Drag across any price chart to read exact prices back in time, switch timeframes, and get an AI summary of what's driving the asset — whether you hold it or you're just watching.</p>
+    </div>
+    <div class="shot"><img src="screenshots/asset-detail.png" alt="Asset detail screen with scrubbable chart" loading="lazy"></div>
+  </section>
+
+  <div class="grid">
+    <div class="cell"><b>Face ID vault lock</b><span>Your positions are nobody else's business — the vault locks on background and cold launch.</span></div>
+    <div class="cell"><b>7am morning briefing</b><span>One notification, before the open, with what changed overnight.</span></div>
+    <div class="cell"><b>Beginner ⇄ Pro voice</b><span>Plain English or full telemetry — one switch flips every AI surface.</span></div>
+    <div class="cell"><b>Sign in with Apple or Google</b><span>Or just an email. Calibration takes a minute; the app lands already shaped like you.</span></div>
+    <div class="cell"><b>Dark, precise, fast</b><span>A terminal, not a toy — built natively in SwiftUI with zero third-party dependencies.</span></div>
+    <div class="cell"><b>Mora Pro</b><span>The full intelligence layer — scenario matrices, complete exposure analysis, unrestricted chat. 7-day free trial.</span></div>
+  </div>
+
+</main>
+
+<footer>
+  <div class="sys mono">✦ SYSTEM: ACTIVE</div>
+  <p>Mora is an educational tool. Nothing in the app is financial advice.</p>
+  <p><a href="https://frymaa.github.io/mora-legal/terms-of-use">Terms of Use</a> &nbsp;·&nbsp; <a href="https://frymaa.github.io/mora-legal/privacy-policy">Privacy Policy</a></p>
+</footer>
+
+</body>
+</html>
